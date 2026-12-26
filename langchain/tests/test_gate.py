@@ -11,6 +11,7 @@ def decide(skills=("Python", "FastAPI"), gaps=(), review=False, grounded=True, u
     )
     report = VerificationReport(
         is_grounded=grounded, missing_quotes=[], unsupported_skills=list(unsupported),
+        unsupported_claims=[], years_supported=True,
     )
     return decide_gate(assessment, report)
 

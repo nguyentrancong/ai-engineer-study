@@ -11,6 +11,7 @@ def build_cv_chain(settings: Settings):
     prompt = get_cv_prompt()
     llm = ChatOpenAI(
         api_key=settings.openai_api_key,
+        base_url=settings.openai_url_base,
         model=settings.openai_model,
         temperature=0,
     )

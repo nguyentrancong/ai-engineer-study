@@ -1,6 +1,12 @@
 from pydantic import BaseModel, Field
 
 
+class CandidateInfo(BaseModel):
+    """Thông tin liên hệ cơ bản, trích xuất ở local (không gửi sang LLM)."""
+    full_name: str = "Chưa xác định"
+    email: str | None = None
+    phone: str | None = None
+
 class EvidenceItem(BaseModel):
     """Mỗi nhận định của AI bắt buộc phải kèm 1 đoạn trích nguyên văn từ CV."""
     claim: str = Field(description="Nhận định về ứng viên (VD: Có 3 năm kinh nghiệm Python)")
@@ -23,3 +29,5 @@ class VerificationReport(BaseModel):
     is_grounded: bool
     missing_quotes: list[str]
     unsupported_skills: list[str]
+    unsupported_claims: list[str]
+    years_supported: bool

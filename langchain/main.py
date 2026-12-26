@@ -1,6 +1,6 @@
 # main.py
 import json
-from src.orchestrator import run_harness
+from src.orchestrator import run_harness_from_file
 
 
 if __name__ == "__main__":
@@ -9,11 +9,8 @@ if __name__ == "__main__":
     Yêu cầu: Tối thiểu 2 năm kinh nghiệm Python, thành thạo FastAPI và PostgreSQL.
     """
 
-    sample_cv = """
-    Nguyễn Văn A - Email: nguyenvana@gmail.com - SĐT: 0912345678
-    Kinh nghiệm: 3 năm làm Backend Developer.
-    Kỹ năng chính: Python, FastAPI, PostgreSQL, Docker.
-    """
+    # Đổi đường dẫn tới file CV thật của bạn (.pdf hoặc .docx)
+    cv_file = "data/candidate.docx"
 
-    output = run_harness(sample_jd, sample_cv)
+    output = run_harness_from_file(sample_jd, cv_file)
     print(json.dumps(output, indent=2, ensure_ascii=False))
